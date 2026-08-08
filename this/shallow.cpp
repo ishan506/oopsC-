@@ -9,24 +9,24 @@ Animal(){
    b= new int (7);
 }
 // default dumb copy constructor 
-// Animal (const Animal & obj){
-// a=obj.a;
-// b=obj.b;
-// }
 Animal (const Animal & obj){
 a=obj.a;
- b= new int (*obj.b);
+b=obj.b;
 }
-~Animal(){
-delete b;
-}
+// Animal (const Animal & obj){
+// a=obj.a;
+//  b= new int (*obj.b);
+// }
+// ~Animal(){
+// delete b;
+// }
 void print ()const{
     cout<<a<<endl << b<<endl << *b<<endl;
 }
 };
 int main(){
 Animal p;
-cout<<"p"<<endl;
+ 
 p.print();
 
 Animal h=p;

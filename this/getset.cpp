@@ -2,6 +2,7 @@
 using namespace std;
 class Animal {
     private :
+    //when const then modify data member
 mutable int a;
 int *b;
  
@@ -28,7 +29,7 @@ void setb(int *b){
 this->b=b;
 }
 };
-void abc(const Animal &i){
+void abc( int i){
  cout<<i.geta();
      cout<<i.getb();
 }

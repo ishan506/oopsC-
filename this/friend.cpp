@@ -2,7 +2,7 @@
 using namespace std;
  class Animal {
   int x;
-   
+   public:
   Animal(){
     x=4;
   }
