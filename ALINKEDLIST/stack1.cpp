@@ -1,3 +1,6 @@
+ //“Stack Implementation Using Array in C++”
+ //without class possible 
+ //A class is useful when you want to keep the array + top + stack operations together:
  #include<iostream>
  using namespace std;
  class stack{

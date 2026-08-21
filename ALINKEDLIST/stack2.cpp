@@ -1,3 +1,5 @@
+//Two Stacks in a Single Array
+
 #include<iostream>
 using namespace std;
 class stack {
