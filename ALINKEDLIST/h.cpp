@@ -1,60 +1,57 @@
  #include<iostream>
  using namespace std;
- class Nstack {
+ class stack{
     public :
-int n;
-int s;
-int *top;
-int *next;
-int *arr;
-int freeindex;
-Nstack (int N ,int S){
-    n=N
-   s=S;
-    arr = new int [N];
-    top = new int [S];
-    next = new int [N];
-    freeindex=0;
-    for(int i=0;i<N;i++){
-        top[i]=-1;
-    }
-    for(int i=0;i<S-1;i++){
-        next[i]=i+1;
-    }
-    next[S-1]=-1;
+    int *arr;
+    int n;
+    int s;
+    int *top;
+    int *next;
+    int topsize;
+    stack(int N , int S){
+top = new int (N);
+next = new int (S);
+arr = new int(S);
+topsize=0;
+for(int i=0;i<n;i++){
+    top[i]=-1;
 }
-bool push(int x ,int m){
-    if(freeindex ==-1){
-        return -1;
+for(int i=0;i<s-1;i++){
+    next[s]=i+1;
+}
+next[s]=-1;
     }
-    int index = freeindex;
-    freeindex = next[index];
-    arr[index]=x;
-    next[index]=top[m-1];
-top[m-1]= index;
+bool push(int x , int m ){
+    if(topsize==-1){
+        return false;
+    }
+int size = topsize;
+topsize=arr[size];
+arr[size]=x;
+next [size]= top[m-1];
+top[m-1]=size;
 return true;
 }
-
-int pop (int m ){
-if(top[m-1] ==  -1){
-    return -1;
+int pop( int m){
+    if(top[m-1]==-1){
+        return false;
+    }
+int size = arr[m-1];
+top[m-1]=next[size];
+ arr[size]=topsize;
+topsize = size;
 }
-    int index=top[m-1];
-    top[m-1]= next[index];
-      freeindex= next[index];
-    freeindex = index;
-   
-}
-~Nstack (){
+~stack(){
     delete [] arr;
-    delete [] next ;
-    delete []top;
+    delete [] top;
+    delete [] next;
 }
  };
  int main(){
- Nstack st(2,3);
-st.push(1,10);
-st.push(2,20);
-st.push(3,30);
-st.pop(1);
+    stack ans (3,6);
+ans.push(10,1);
+ans.push(11,2);
+ans.push(13,3);
+cout<<ans.pop(2);
+ans.pop(1);
  }
